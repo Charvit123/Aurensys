@@ -9,6 +9,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md#updating-the-changelog) for the format.
 
 ## [Unreleased]
 
+### Changed
+
+- **Contact email**: now `info@aurensys.com` (was placeholder `hello@aurensys.com`), read from the
+  `NEXT_PUBLIC_CONTACT_EMAIL` environment variable with `info@aurensys.com` as fallback. Used by the footer,
+  Contact page and contact form. Added to `.env.example`; README, DEPLOYMENT and CONTENT_GUIDE updated.
+- **Data**: renamed the `process` export in `src/data/site.js` to `processSteps`; the old name shadowed Node's global
+  `process`, which would have broken reading `process.env` in that file.
+
 ### Fixed
 
 - **Home hero (mobile)**: the pipeline panel and hero buttons could overflow the right edge on Android phones

@@ -11,7 +11,9 @@ export const site = {
     'Aurensys is a software development and IT solutions company. We combine creativity, engineering expertise and modern technologies to build reliable, scalable and future-ready digital products.',
   url: 'https://aurensys.vercel.app', // TODO: replace with the final domain
   // TODO: replace placeholder contact details with real ones
-  email: 'hello@aurensys.com',
+  // Contact email, used in the footer, Contact page and contact form.
+  // Set NEXT_PUBLIC_CONTACT_EMAIL in .env.local / Vercel to change it without editing code.
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'info@aurensys.com',
   phone: '',
   location: 'India · Working with clients worldwide',
   responseTime: 'We reply within 24 hours',
@@ -43,7 +45,9 @@ export const values = [
   },
 ];
 
-export const process = [
+// Named processSteps (not `process`) so it doesn't shadow Node's global `process`,
+// which `process.env.NEXT_PUBLIC_CONTACT_EMAIL` above relies on.
+export const processSteps = [
   {
     step: '01',
     title: 'Discover',

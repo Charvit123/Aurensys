@@ -5,11 +5,15 @@ Almost every word on the site lives in `src/data/`. Edit, save, and the dev serv
 ## Company details & email
 
 `src/data/site.js` → `site` object: `email`, `phone`, `location`, `url`.
+
+The email comes from the `NEXT_PUBLIC_CONTACT_EMAIL` environment variable (`.env.local` locally, Vercel →
+Settings → Environment Variables in production), falling back to `info@aurensys.com`. After changing it on
+Vercel, redeploy so the new value is built in.
 These feed the navbar, footer, contact page and SEO tags.
 
 ## Values, process steps, commitments, tech stack
 
-Also in `src/data/site.js` (`values`, `process`, `commitments`, `techStack`, `marqueeTech`).
+Also in `src/data/site.js` (`values`, `processSteps`, `commitments`, `techStack`, `marqueeTech`).
 
 ## Services
 

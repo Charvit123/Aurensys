@@ -8,7 +8,7 @@ import ProjectCard from '@/components/ProjectCard';
 import CtaBand from '@/components/CtaBand';
 import Icon from '@/components/Icon';
 import { services } from '@/data/services';
-import { commitments, marqueeTech, process, values, site } from '@/data/site';
+import { commitments, marqueeTech, processSteps, values, site } from '@/data/site';
 import { projects } from '@/data/projects';
 import styles from '@/styles/Home.module.css';
 
@@ -97,7 +97,7 @@ export default function HomePage() {
 
           <div className={styles.process}>
             <div className={styles.processLine} aria-hidden="true" />
-            {process.map((p, i) => (
+            {processSteps.map((p, i) => (
               <Reveal key={p.step} delay={i * 0.12} className={styles.step}>
                 <span className={styles.stepNum}>{p.step}</span>
                 <h3>{p.title}</h3>
