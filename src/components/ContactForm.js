@@ -8,14 +8,12 @@ import { services } from '@/data/services';
 import styles from './ContactForm.module.css';
 
 const budgets = ['Not sure yet', 'Under $5k', '$5k – $15k', '$15k – $50k', '$50k+'];
-const initial = { name: '', email: '', company: '', budget: budgets[0], message: '', interests: [] };
+const initial = { name: '', email: '', company: '', budget: budgets[0], message: '', interests: [], botcheck: false };
 
-const EMAILJS = {
-  serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-  templateId: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
-  publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
-};
-const emailJsReady = Boolean(EMAILJS.serviceId && EMAILJS.templateId && EMAILJS.publicKey);
+// Messages are delivered by Web3Forms (https://web3forms.com) to the inbox that owns this access key.
+// The key is meant to be public (Web3Forms requires the request to come from the browser).
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 
 export default function ContactForm() {
   const [form, setForm] = useState(initial);
@@ -47,20 +45,28 @@ export default function ContactForm() {
     e.preventDefault();
     if (!validate()) return;
 
-    const params = {
-      from_name: form.name,
-      reply_to: form.email,
-      company: form.company || '—',
-      budget: form.budget,
-      interests: form.interests.join(', ') || '—',
-      message: form.message,
+    // Honeypot: real visitors never see or tick this box; bots that fill every field do.
+    if (form.botcheck) {
+      setStatus('sent');
+      return;
+    }
+
+    const fields = {
+      Name: form.name.trim(),
+      Email: form.email.trim(),
+      Company: form.company.trim() || '—',
+      Budget: form.budget,
+      'Interested in': form.interests.join(', ') || '—',
+      Message: form.message.trim(),
     };
 
-    if (!emailJsReady) {
-      // Fallback: open the visitor's email client with everything pre-filled.
-      const body = `Name: ${params.from_name}\nEmail: ${params.reply_to}\nCompany: ${params.company}\nBudget: ${params.budget}\nInterested in: ${params.interests}\n\n${params.message}`;
+    if (!WEB3FORMS_KEY) {
+      // Not configured (e.g. local dev without .env.local): open the visitor's email app instead.
+      const body = Object.entries(fields)
+        .map(([k, v]) => (k === 'Message' ? `\n${v}` : `${k}: ${v}`))
+        .join('\n');
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-        `Project enquiry from ${form.name}`
+        `Project enquiry from ${fields.Name}`
       )}&body=${encodeURIComponent(body)}`;
       setStatus('sent');
       return;
@@ -68,12 +74,24 @@ export default function ContactForm() {
 
     try {
       setStatus('sending');
-      const emailjs = (await import('@emailjs/browser')).default;
-      await emailjs.send(EMAILJS.serviceId, EMAILJS.templateId, params, { publicKey: EMAILJS.publicKey });
+      const res = await fetch(WEB3FORMS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `New project enquiry from ${fields.Name}`,
+          from_name: 'Aurensys website',
+          replyto: fields.Email, // "Reply" in your inbox goes straight to the visitor
+          botcheck: false,
+          ...fields,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message || `HTTP ${res.status}`);
       setStatus('sent');
       setForm(initial);
     } catch (err) {
-      console.error(err);
+      console.error('Contact form error:', err);
       setStatus('error');
     }
   };
@@ -94,7 +112,7 @@ export default function ContactForm() {
             </span>
             <h3>Thanks — message on its way.</h3>
             <p className="muted">
-              {emailJsReady
+              {WEB3FORMS_KEY
                 ? 'We’ve received your enquiry and will reply within 24 hours.'
                 : `Your email app should have opened with the message ready. If not, write to us at ${site.email}.`}
             </p>
@@ -171,6 +189,18 @@ export default function ContactForm() {
                 placeholder="What are you building, who is it for, and what does success look like?"
               />
             </Field>
+
+            {/* Honeypot (spam trap): hidden from people and screen readers */}
+            <input
+              type="checkbox"
+              name="botcheck"
+              checked={form.botcheck}
+              onChange={(e) => setForm((f) => ({ ...f, botcheck: e.target.checked }))}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ display: 'none' }}
+            />
 
             {status === 'error' && (
               <p className={styles.formError} role="alert">

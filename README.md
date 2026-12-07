@@ -19,7 +19,7 @@ The official marketing website for **Aurensys**, a software development & IT sol
 | Styling     | CSS Modules + global design tokens (`globals.css`)  |
 | Animation   | [Framer Motion](https://www.framer.com/motion/) + CSS keyframes |
 | Fonts       | Sora (headings) + Inter (body) via Fontsource — self-hosted, no Google request |
-| Contact     | EmailJS (optional) with a `mailto:` fallback        |
+| Contact     | [Web3Forms](https://web3forms.com) — form submissions emailed to info@aurensys.com |
 | Hosting     | Vercel (recommended)                                |
 
 ## Pages
@@ -52,15 +52,19 @@ npm run start      # serve the production build
 npm run lint       # ESLint CLI with eslint-config-next (flat config: eslint.config.mjs)
 ```
 
-## Contact form setup (optional)
+## Contact form setup
 
-The form works out of the box by opening the visitor's email app with the message pre-filled.
-To send messages directly instead:
+Form submissions are emailed to **info@aurensys.com** through [Web3Forms](https://web3forms.com) (free, no
+signup, no server code). One-time setup:
 
-1. Create a free account at [emailjs.com](https://www.emailjs.com), add an email service and a template.
-2. In the template, use these variables: `{{from_name}}`, `{{reply_to}}`, `{{company}}`, `{{budget}}`, `{{interests}}`, `{{message}}`.
-3. Copy `.env.example` to `.env.local` and fill in the three IDs.
-4. On Vercel, add the same three variables under **Project → Settings → Environment Variables**.
+1. Open [web3forms.com](https://web3forms.com), enter `info@aurensys.com` under *Create your Access Key*.
+2. Copy the access key from the email you receive.
+3. Locally: add `NEXT_PUBLIC_WEB3FORMS_KEY=<key>` to `.env.local` and restart `npm run dev`.
+4. On Vercel: add the same variable under **Project → Settings → Environment Variables**, then **Redeploy**.
+
+Each email has the visitor's name, email, company, budget, services and message; pressing **Reply** answers the
+visitor directly. A hidden honeypot field filters basic spam bots. Without a key the form falls back to opening
+the visitor's email app.
 
 ## Editing content
 
@@ -91,7 +95,7 @@ One-time setup and day-to-day workflow: **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.m
 - [ ] Set the final domain in `site.url`
 - [ ] Connect the repo to Vercel (see `docs/DEPLOYMENT.md`)
 - [ ] Add real case studies to `src/data/projects.js` when ready (the Projects page shows “Coming soon” until then)
-- [ ] Configure EmailJS (optional)
+- [ ] Set `NEXT_PUBLIC_WEB3FORMS_KEY` in Vercel so the contact form delivers to info@aurensys.com
 - [ ] Add an Open Graph image (`src/app/opengraph-image.png`, 1200×630)
 
 ---

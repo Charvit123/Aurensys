@@ -57,7 +57,7 @@ aurensys/
 | `ProjectCard` | server | Card linking to a project detail page |
 | `ProjectsGrid` | client | Category filter + animated grid |
 | `ProjectsComingSoon` | server | Shown on /projects while there are no projects |
-| `ContactForm` | client | Validated form, EmailJS or `mailto:` fallback |
+| `ContactForm` | client | Validated form, sends via Web3Forms (`mailto:` fallback if no key), honeypot spam trap |
 | `Faq` | client | Accordion |
 
 ## Rendering

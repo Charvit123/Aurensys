@@ -10,7 +10,6 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
     "@fontsource-variable/inter": "^5.1.0",
     "@fontsource-variable/sora": "^5.1.0",
     "framer-motion": "^11.11.0",

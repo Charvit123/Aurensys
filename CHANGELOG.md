@@ -11,6 +11,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md#updating-the-changelog) for the format.
 
 ### Changed
 
+- **Contact form**: now actually delivers messages — submissions are sent through Web3Forms to the inbox that owns
+  `NEXT_PUBLIC_WEB3FORMS_KEY` (info@aurensys.com), with subject “New project enquiry from …”, sender
+  “Aurensys website” and Reply-To set to the visitor. Previously no email service was configured, so the form only
+  tried to open the visitor's email app, which does nothing on many devices. The `mailto:` fallback remains only
+  when no key is set.
+- **Contact form**: hidden honeypot field (`botcheck`) to filter spam bots.
 - **Contact email**: now `info@aurensys.com` (was placeholder `hello@aurensys.com`), read from the
   `NEXT_PUBLIC_CONTACT_EMAIL` environment variable with `info@aurensys.com` as fallback. Used by the footer,
   Contact page and contact form. Added to `.env.example`; README, DEPLOYMENT and CONTENT_GUIDE updated.
@@ -51,6 +57,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md#updating-the-changelog) for the format.
 
 ### Removed
 
+- **Dependencies**: `@emailjs/browser` (EmailJS was never configured; replaced by Web3Forms, which needs no package).
+  `.env.example`, README, DEPLOYMENT and ARCHITECTURE updated.
 - **Footer**: “Follow” column (LinkedIn, GitHub, X / Twitter, Instagram) and the placeholder `socials` list in
   `src/data/site.js`; the footer now has two link columns (Company, Services). Docs updated accordingly.
 

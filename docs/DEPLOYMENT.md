@@ -21,9 +21,10 @@ site**, usually within 1–2 minutes.
    - Framework Preset: **Next.js** (auto-detected)
    - Root Directory: `./`
    - Build Command / Output: defaults
-5. Expand **Environment Variables** and add `NEXT_PUBLIC_CONTACT_EMAIL` = `info@aurensys.com`
-   (the site falls back to this address if it's missing). *(Optional)* also add the EmailJS keys from
-   `.env.example` (`NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`, `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`).
+5. Expand **Environment Variables** and add:
+   - `NEXT_PUBLIC_CONTACT_EMAIL` = `info@aurensys.com` (the site falls back to this address if it's missing)
+   - `NEXT_PUBLIC_WEB3FORMS_KEY` = your Web3Forms access key (see README → *Contact form setup*) — without it the
+     contact form can't send emails.
 6. Click **Deploy**. You'll get a URL like `aurensys.vercel.app`.
 7. In **Project → Settings → Git**, confirm **Production Branch** is `main`.
 
